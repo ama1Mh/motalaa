@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "pdf-audio-429209",
+  "private_key_id": "52067f599ebd10cfcbfede8e9f0c0569f877b5be",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC8dHOzH22DbPga\nHuh1i8iduTI8JYvtl06060LWWecuGa7b/NfWoIIFK+8GhBZKEEsuWbMfewnp2P+L\nl9EZGT4d3r6qbIHi0Xo/FdbW3dXXCE5El2IrrjA/joOcp/SqSBAm7Cqw5EJbqeji\n459DTCnx+wK5hTWtTi2BMh2NpZPtlWoUOEXgTbpbDBeqecwdh8d/0WNCwak5/xXQ\nYHWGkLelHuPjFKFZMwOqVmS+Yo+PgQy05meRXv0Gzf+FVxyZYC86V1BonuhKV/gw\nRnM4GhrvylMl42ACzT0v37WSou8jSfe727dR3D+uoXRyNBZXz9BvUAwUpyAW7XI4\nPWMEbtPHAgMBAAECggEAHxWuR+t1Kup8egKDIXBvJOT5TkZ7MDN2/gyYN7cYlNgT\nqaGpEHPlPmkiwhZjfs/1Nq4BB75JwlLSw/nEubkaL98f4AiJ3BnlaiZ2C3cH4LI0\nBshZnw7aUoF1YA+sIbJFR8ZIvGjKMUhza4lUKcuUV5+psWQxmGZ+xwK3MTgQkG19\nk/Bjzty4eM0/3PpdXAXJrENA7T8y0I/vvUeToEQi3Pd0EbKz/+H23Ag8eGAxKdxy\n9o//fLUU8urGWpUifEFbdOE2QD1x3kRVLM7WMJmVreTYaaIuZWzToogp5XxFk0ht\nLUJQ52c2lbNKq3bLU/a5XcCMRt9bmYovzmM40y/fkQKBgQD+jTYgaUoXaVF3FG1i\nOtcB9EVE+kYDimp0DsNdZY5Vsu6dTgA8SwNHpzsG9tRjexNgJOtdu2tK8DxuQOY+\nbOF60Uyacxoj9kHGqR+sly9f3YkF9yBDE3bUcCEAlcaQuozvo4jfTcp6/QJIT/HL\nmR2pQ3R15dzhpkCBRUlL7DUGhQKBgQC9hvY3exMwARTWz9+95jcyVoaMcFwyRDyr\nrIF1uRlsAiSBSS9aDZ5z7MXQ28OP04CNd81tF9I3v4Vda2LGjciNI+wuj0SWNARN\noob+uGoh0LEGXOFUjI45x5CQks9RlYtWHDgsnSVIS6alppr8MrxB34J+wGTsDbz3\nL/sSQP1A2wKBgQClG9ko6sJ5LwH9WE2e8oV1qgioNiHluAlWoCDOWsoZAkfN1sNG\nWG2XM3yRBtc6c6FcsnXMRX3RjMPVy9jMUvlqHYovgEtLWjbN8fMukp3S87ImIWZW\nu7BPGS/+3id+xtIVuiBUn3OflK6/UsOGiRl5KdzHgEJmRtz+PH/PdDXstQKBgDd9\ncFFGI5QGfQd3zVZYNQjz9Gjh7Nx6xhitZSoGi77n0bBYsRh4rE/cnv5LmbJehmDl\nFqw+MTpJRM7ZRg5ELNfGELyBDd+8UxY347ZoYAqOg4YNY5vRm0Knf1gU48ZLNoR7\ntqa5S9Ui8SPG59G3OQ9AVYCu692BGDZ3QddSV9PJAoGBANHBS/XgpdjNER3HmBBK\nBDgTsMYp1iYUUDBDPPsp/CbCkiyHJybmSRuPBG99NXiWVx+xF4pZzpGzhU/xV/iH\n97aWNzFGjh0Gy09udQ2UMQOjQg0Xpcc+JU+f9koIIg1VwjZm0pFEwtDWEvRM5iGo\nQaiO2+enVdgQ9E31nzcnyYlH\n-----END PRIVATE KEY-----\n",
+  "client_email": "motalaa@pdf-audio-429209.iam.gserviceaccount.com",
+  "client_id": "114734069520425592945",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/motalaa%40pdf-audio-429209.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
