@@ -1,15 +1,16 @@
         :root {
-            --primary-color: #4A90E2; /* Blue */
-            --primary-dark: #357ABD;
-            --secondary-color: #6C757D; /* Grey */
-            --background-light: #F8F9FA;
-            --text-dark: #343A40;
-            --text-light: #FFFFFF;
-            --success-color: #28A745;
-            --error-color: #DC3545;
-            --border-color: #DEE2E6;
-            --shadow-light: rgba(0, 0, 0, 0.08);
-            --shadow-medium: rgba(0, 0, 0, 0.15);
+           --primary-color: #5D54A0; /* A deep purple/blue from the book stack */
+            --primary-dark: #4A4482; /* Darker shade of primary */
+            --secondary-color: #8C8C8C; /* A neutral grey for secondary elements */
+            --background-light: #F0F0F0; /* A very light grey for container background (less stark than white) */
+            --background-body: #C97C5D; /* The dominant orange-brown from the background */
+            --text-dark: #333333; /* Darker text for readability */
+            --text-light: #FFFFFF; /* White for text on dark backgrounds */
+            --success-color: #5BA85C; /* A pleasant green */
+            --error-color: #DA4453; /* A soft red for errors */
+            --border-color: #D1D1D1; /* Lighter grey for borders */
+            --shadow-light: rgba(0, 0, 0, 0.12); /* Slightly stronger shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.25); /* Slightly stronger shadow */
         }
 
         body {
@@ -18,7 +19,8 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background-color: var(--background-light);
+            /* background-color: var(--background-light); */
+            background-image: url(/back.jpg);
             margin: 0;
             color: var(--text-dark);
             line-height: 1.6;
