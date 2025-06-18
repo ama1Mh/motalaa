@@ -22,6 +22,7 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html')); 
 });
 
+
 app.post('/convert', upload.single('file'), async (req, res) => {
     const filePath = path.join(__dirname, req.file.path);
 
@@ -41,16 +42,14 @@ app.post('/convert', upload.single('file'), async (req, res) => {
         // Performs the text-to-speech request
         const [response] = await client.synthesizeSpeech(request);
 
-        // Write the binary audio content to a local file
-        const writeFile = util.promisify(fs.writeFile);
-        const outputFilePath = path.join(__dirname, 'audio', 'output.mp3');
-        await writeFile(outputFilePath, response.audioContent, 'binary');
+        // Instead of writing to a file and then sending, send the audio content directly
+        res.set('Content-Type', 'audio/mpeg'); // Set the correct content type
+        res.send(response.audioContent); // Send the binary audio content directly
 
-        // Send the audio file as a response
-        res.sendFile(outputFilePath);
     } catch (error) {
         console.error('Error converting PDF to audio:', error);
-        res.status(500).send('Conversion failed.');
+        // Send a more specific error message back to the client
+        res.status(500).send('Failed to convert PDF to audio. Please try again.');
     } finally {
         // Clean up the uploaded file
         fs.unlink(filePath, (err) => {
