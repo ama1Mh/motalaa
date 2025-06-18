@@ -9,17 +9,17 @@ const pdfParse = require('pdf-parse');
 const app = express();
 const upload = multer({ dest: 'uploads/' });
 
-// Creates a client
+
 const client = new textToSpeech.TextToSpeechClient({
-    keyFilename: 'adminRoleKey.json', // Ensure this path is correct
+    keyFilename: 'adminRoleKey.json', 
 });
 
-// Serve static files from the root directory
-app.use(express.static(__dirname));
+// Serve static files from the 'public' directory
 
-// Route to serve the index.html file
+app.use(express.static(path.join(__dirname, 'public'))); 
+
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+    res.sendFile(path.join(__dirname, 'public', 'index.html')); 
 });
 
 app.post('/convert', upload.single('file'), async (req, res) => {
@@ -51,6 +51,11 @@ app.post('/convert', upload.single('file'), async (req, res) => {
     } catch (error) {
         console.error('Error converting PDF to audio:', error);
         res.status(500).send('Conversion failed.');
+    } finally {
+        // Clean up the uploaded file
+        fs.unlink(filePath, (err) => {
+            if (err) console.error('Error deleting uploaded file:', err);
+        });
     }
 });
 
