@@ -4,94 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PDF to Audio Converter</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #f4f4f4;
-            margin: 0;
-        }
-        .container {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            width: 90%;
-            max-width: 500px;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        input[type="file"] {
-            margin-bottom: 20px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: calc(100% - 22px); /* Adjust for padding and border */
-        }
-        button {
-            background-color: #007bff;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s ease;
-            margin-top: 10px;
-        }
-        button:hover:not(:disabled) {
-            background-color: #0056b3;
-        }
-        button:disabled {
-            background-color: #cccccc;
-            cursor: not-allowed;
-        }
-        #feedback-message {
-            margin-top: 20px;
-            font-size: 1.1em;
-            color: #555;
-        }
-        #error-message {
-            margin-top: 20px;
-            font-size: 1.1em;
-            color: #dc3545; /* Red for errors */
-        }
-        #audio-player-container {
-            margin-top: 20px;
-            display: none; /* Hidden by default */
-        }
-        #audio-player {
-            width: 100%;
-        }
-        .loading-spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #3498db;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            animation: spin 1s linear infinite;
-            display: inline-block;
-            vertical-align: middle;
-            margin-left: 10px;
-            display: none; /* Hidden by default */
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
     <div class="container">
         <h1>PDF to Audio Converter</h1>
         <form id="upload-form">
-            <input type="file" id="pdf-file" accept="application/pdf">
+            <div class="file-input-wrapper" id="file-input-wrapper">
+                <i class="fas fa-file-pdf icon"></i>
+                <input type="file" id="pdf-file" accept="application/pdf">
+                <label for="pdf-file" id="file-input-label">Drag & Drop your PDF here or <span>Browse</span></label>
+                <span class="file-name hidden" id="selected-file-name"></span>
+            </div>
             <button type="submit" id="convert-button">Convert to Audio <span class="loading-spinner"></span></button>
             <button type="button" id="reset-button" style="display: none;">Reset</button>
         </form>
@@ -99,100 +25,9 @@
         <p id="error-message"></p>
         <div id="audio-player-container">
             <h3>Listen to your audio:</h3>
-            <audio id="audio-player" controls></audio>
-        </div>
+            <audio id="audio-player" controls></audio> </div>
     </div>
 
-    <script>
-        const uploadForm = document.getElementById('upload-form');
-        const pdfFile = document.getElementById('pdf-file');
-        const convertButton = document.getElementById('convert-button');
-        const resetButton = document.getElementById('reset-button');
-        const feedbackMessage = document.getElementById('feedback-message');
-        const errorMessage = document.getElementById('error-message');
-        const audioPlayerContainer = document.getElementById('audio-player-container');
-        const audioPlayer = document.getElementById('audio-player');
-        const loadingSpinner = document.querySelector('.loading-spinner');
-
-        uploadForm.addEventListener('submit', async (event) => {
-            event.preventDefault(); // Prevent default form submission
-
-            const file = pdfFile.files[0];
-
-            // 1. File Type Validation
-            if (!file) {
-                displayError('Please select a PDF file.');
-                return;
-            }
-            if (file.type !== 'application/pdf') {
-                displayError('Invalid file type. Please upload a PDF file.');
-                return;
-            }
-
-            // 2. Loading State
-            convertButton.disabled = true;
-            loadingSpinner.style.display = 'inline-block';
-            displayFeedback('Uploading and converting...');
-            clearError(); // Clear previous errors
-
-            const formData = new FormData();
-            formData.append('file', file);
-
-            try {
-                const response = await fetch('/convert', {
-                    method: 'POST',
-                    body: formData,
-                });
-
-                if (!response.ok) {
-                    const errorText = await response.text();
-                    throw new Error(errorText || 'Conversion failed on server.');
-                }
-
-                const audioBlob = await response.blob();
-                const audioUrl = URL.createObjectURL(audioBlob);
-
-                audioPlayer.src = audioUrl;
-                audioPlayerContainer.style.display = 'block'; // Show audio player
-                displayFeedback('Conversion complete! You can now listen to the audio.');
-                resetButton.style.display = 'block'; // Show reset button
-            } catch (error) {
-                // 3. Error Handling
-                console.error('Error:', error);
-                displayError(`Error: ${error.message}`);
-                audioPlayerContainer.style.display = 'none'; // Hide audio player on error
-            } finally {
-                convertButton.disabled = false;
-                loadingSpinner.style.display = 'none';
-            }
-        });
-
-        // 5. Reset Functionality
-        resetButton.addEventListener('click', () => {
-            pdfFile.value = ''; // Clear selected file
-            audioPlayer.src = ''; // Clear audio source
-            audioPlayerContainer.style.display = 'none'; // Hide audio player
-            feedbackMessage.textContent = ''; // Clear feedback
-            errorMessage.textContent = ''; // Clear error
-            resetButton.style.display = 'none'; // Hide reset button
-            convertButton.disabled = false; // Ensure convert button is enabled
-        });
-
-        function displayFeedback(message) {
-            feedbackMessage.textContent = message;
-            feedbackMessage.style.color = '#555'; // Default color for feedback
-        }
-
-        function displayError(message) {
-            errorMessage.textContent = message;
-            errorMessage.style.color = '#dc3545'; // Red for errors
-            feedbackMessage.textContent = ''; // Clear feedback if there's an error
-        }
-
-        function clearError() {
-            errorMessage.textContent = '';
-        }
-
-    </script>
+    <script src="/public/script.js"></script>
 </body>
 </html>

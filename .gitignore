@@ -1,2 +1,5 @@
 node_modules/
 adminRoleKey.json
+.env
+.gitignore
+todo.txt
